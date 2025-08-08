@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Role Definition Wizard - Theme Selection</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .selected-card {
+            border-color: #6366f1;
+            background-color: #f0f9ff;
+        }
+        
+        .continue-btn {
+            transition: all 0.3s ease;
+        }
+        
+        .continue-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <div class="container mx-auto px-4 py-12">
+        <div class="max-w-4xl mx-auto">
+            <!-- Header Section -->
+            <div class="text-center mb-12 fade-in">
+                <h1 class="text-4xl font-bold text-gray-800 mb-3">Role Definition Wizard</h1>
+                <p class="text-xl text-gray-600">Create powerful, unique AI role definitions step by step</p>
+                
+                <!-- Progress Indicator -->
+                <div class="mt-8 mb-6">
+                    <div class="flex justify-center items-center">
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 rounded-full bg-indigo-600 text-white flex items-center justify-center font-bold">
+                                1
+                            </div>
+                            <div class="w-24 h-1 bg-indigo-600"></div>
+                            <div class="w-10 h-10 rounded-full bg-gray-200 text-gray-600 flex items-center justify-center font-bold">
+                                2
+                            </div>
+                            <div class="w-24 h-1 bg-gray-200"></div>
+                            <div class="w-10 h-10 rounded-full bg-gray-200 text-gray-600 flex items-center justify-center font-bold">
+                                3
+                            </div>
+                            <div class="w-24 h-1 bg-gray-200"></div>
+                            <div class="w-10 h-10 rounded-full bg-gray-200 text-gray-600 flex items-center justify-center font-bold">
+                                4
+                            </div>
+                            <div class="w-24 h-1 bg-gray-200"></div>
+                            <div class="w-10 h-10 rounded-full bg-gray-200 text-gray-600 flex items-center justify-center font-bold">
+                                5
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-sm text-indigo-600 mt-2 font-medium">Theme Selection</p>
+                </div>
+            </div>
+            
+            <!-- Main Content -->
+            <div class="bg-white rounded-xl shadow-md overflow-hidden p-6 mb-8 fade-in" style="animation-delay: 0.1s;">
+                <div class="mb-8">
+                    <h2 class="text-2xl font-semibold text-gray-800 mb-2">Select a Theme</h2>
+                    <p class="text-gray-600">
+                        Choosing the right theme helps us create a role definition tailored to your specific needs. 
+                        The theme determines the domain expertise, terminology, and behavioral characteristics 
+                        we'll incorporate into your AI role.
+                    </p>
+                </div>
+                
+                <!-- Theme Cards Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-8" id="themeCards">
+                    <!-- Marketing -->
+                    <div class="card-hover border-2 border-gray-200 rounded-lg p-6 cursor-pointer transition-all duration-300 hover:border-indigo-300" onclick="selectTheme('Marketing')">
+                        <div class="flex items-center mb-3">
+                            <div class="w-10 h-10 rounded-full bg-purple-100 flex items-center justify-center mr-3">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-purple-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                                </svg>
+                            </div>
+                            <h3 class="text-lg font-semibold text-gray-800">Marketing</h3>
+                        </div>
+                        <p class="text-gray-600 text-sm">Digital marketing, branding, advertising, social media, SEO, content strategy</p>
+                    </div>
+                    
+                    <!-- Development -->
+                    <div class="card-hover border-2 border-gray-200 rounded-lg p-6 cursor-pointer transition-all duration-300 hover:border-indigo-300" onclick="selectTheme('Development')">
+                        <div class="flex items-center mb-3">
+                            <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center mr-3">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                                </svg>
+                            </div>
+                            <h3 class="text-lg font-semibold text-gray-800">Development</h3>
+                        </div>
+                        <p class="text-gray-600 text-sm">Software engineering, web development, mobile apps, APIs, DevOps, databases</p>
+                    </div>
+                    
+                    <!-- Writing -->
+                    <div class="card-hover border-2 border-gray-200 rounded-lg p-6 cursor-pointer transition-all duration-300 hover:border-indigo-300" onclick="selectTheme('Writing')">
+                        <div class="flex items-center mb-3">
+                            <div class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center mr-3">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                                </svg>
+                            </div>
+                            <h3 class="text-lg font-semibold text-gray-800">Writing</h3>
+                        </div>
+                        <p class="text-gray-600 text-sm">Content creation, copywriting, technical writing, blogging, storytelling</p>
+                    </div>
+                    
+                    <!-- Business Strategy -->
+                    <div class="card-hover border-2 border-gray-200 rounded-lg p-6 cursor-pointer transition-all duration-300 hover:border-indigo-300" onclick="selectTheme('Business Strategy')">
+                        <div class="flex items-center mb-3">
+                            <div class="w-10 h-10 rounded-full bg-yellow-100 flex items-center justify-center mr-3">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-yellow-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                                </svg>
+                            </div>
+                            <h3 class="text-lg font-semibold text-gray-800">Business Strategy</h3>
+                        </div>
+                        <p class="text-gray-600 text-sm">Startups, entrepreneurship, management, consulting, financial planning</p>
+                    </div>
+                    
+                    <!-- Creative -->
+                    <div class="card-hover border-2 border-gray-200 rounded-lg p-6 cursor-pointer transition-all duration-300 hover:border-indigo-300" onclick="selectTheme('Creative')">
+                        <div class="flex items-center mb-3">
+                            <div class="w-10 h-10 rounded-full bg-pink-100 flex items-center justify-center mr-3">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-pink-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4M4 20h16a1 1 0 001-1V5a1 1 0 00-1-1H4a1 1 0 00-1 1v14a1 1 0 001 1z" />
+                                </svg>
+                            </div>
+                            <h3 class="text-lg font-semibold text-gray-800">Creative</h3>
+                        </div>
+                        <p class="text-gray-600 text-sm">Design, art direction, photography, videography, UI/UX, creative direction</p>
+                    </div>
+                    
+                    <!-- Research -->
+                    <div class="card-hover border-2 border-gray-200 rounded-lg p-6 cursor-pointer transition-all duration-300 hover:border-indigo-300" onclick="selectTheme('Research')">
+                        <div class="flex items-center mb-3">
+                            <div class="w-10 h-10 rounded-full bg-indigo-100 flex items-center justify-center mr-3">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                                </svg>
+                            </div>
+                            <h3 class="text-lg font-semibold text-gray-800">Research</h3>
+                        </div>
+                        <p class="text-gray-600 text-sm">Academic research, market analysis, data science, user research, competitive analysis</p>
+                    </div>
+                </div>
+                
+                <!-- Selected Theme Display -->
+                <div class="mb-8 fade-in" style="animation-delay: 0.2s;">
+                    <div class="flex items-center justify-between bg-indigo-50 border border-indigo-100 rounded-lg p-4" id="selectedThemeContainer" style="display: none;">
+                        <div class="flex items-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-indigo-600 mr-2" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                            </svg>
+                            <span class="font-medium text-indigo-800">Selected theme: </span>
+                            <span class="font-semibold text-indigo-900 ml-1" id="selectedThemeText"></span>
+                        </div>
+                        <button onclick="clearSelection()" class="text-indigo-600 hover:text-indigo-800 text-sm font-medium">
+                            Change
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Test Module Section -->
+                <div class="bg-blue-50 border border-blue-100 rounded-lg p-6 mb-8 fade-in" style="animation-delay: 0.3s;">
+                    <h3 class="text-lg font-semibold text-blue-800 mb-3">Test This Module</h3>
+                    <p class="text-blue-700 mb-4">To test this module, select a theme above and verify that:</p>
+                    <ul class="list-disc list-inside text-blue-700 space-y-1 mb-4">
+                        <li>The selected theme is clearly displayed</li>
+                        <li>The "Continue" button becomes enabled</li>
+                        <li>You can change your selection if needed</li>
+                    </ul>
+                    <p class="text-blue-700">When you're satisfied, click "Continue" to proceed (this would normally advance to the next module).</p>
+                </div>
+                
+                <!-- Navigation Buttons -->
+                <div class="flex justify-end fade-in" style="animation-delay: 0.4s;">
+                    <button id="continueBtn" class="continue-btn bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2 px-6 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300" disabled>
+                        Continue
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Footer Note -->
+            <div class="text-center text-gray-500 text-sm mt-8 fade-in" style="animation-delay: 0.5s;">
+                <p>Module 1 of 5 - Theme Selection</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let selectedTheme = null;
+        
+        function selectTheme(theme) {
+            selectedTheme = theme;
+            
+            // Update UI to show selected theme
+            document.getElementById('selectedThemeText').textContent = theme;
+            document.getElementById('selectedThemeContainer').style.display = 'flex';
+            
+            // Enable continue button
+            document.getElementById('continueBtn').disabled = false;
+            
+            // Highlight selected card
+            const cards = document.querySelectorAll('#themeCards > div');
+            cards.forEach(card => {
+                const cardTitle = card.querySelector('h3').textContent;
+                if (cardTitle === theme) {
+                    card.classList.add('selected-card', 'border-indigo-400');
+                    card.classList.remove('border-gray-200', 'hover:border-indigo-300');
+                } else {
+                    card.classList.remove('selected-card', 'border-indigo-400');
+                    card.classList.add('border-gray-200', 'hover:border-indigo-300');
+                }
+            });
+        }
+        
+        function clearSelection() {
+            selectedTheme = null;
+            
+            // Reset UI
+            document.getElementById('selectedThemeContainer').style.display = 'none';
+            document.getElementById('continueBtn').disabled = true;
+            
+            // Reset all cards
+            const cards = document.querySelectorAll('#themeCards > div');
+            cards.forEach(card => {
+                card.classList.remove('selected-card', 'border-indigo-400');
+                card.classList.add('border-gray-200', 'hover:border-indigo-300');
+            });
+        }
+        
+        // For demonstration, just show an alert when continuing
+        document.getElementById('continueBtn').addEventListener('click', function() {
+            alert(`Theme "${selectedTheme}" selected. In a full implementation, this would proceed to the next module.`);
+        });
+    </script>
+</body>
+</html>
